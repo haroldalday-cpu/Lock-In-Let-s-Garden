@@ -1,10 +1,10 @@
 import 'dotenv/config';
 import express from 'express';
-import { sql } from 'drizzle-orm';
-import { db } from './db/index.js';
-import { categories } from './db/schema.js';
+import categoriesRouter from './routes/categories.js';
 
 const app = express();
+
+app.use(express.json());
 
 const PORT = process.env.PORT || 3000;
 
@@ -12,15 +12,7 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'healthy' });
 });
 
-app.get('/api/db-test', async (req, res) => {
-  const result = await db.execute(sql`select now()`);
-  res.json(result.rows[0]);
-});
-
-app.get('/api/categories', async (req, res) => {
-  const rows = await db.select().from(categories);
-  res.json(rows);
-});
+app.use('/api/categories', categoriesRouter);
 
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
