@@ -7,6 +7,10 @@ import { ensureSeedData } from './db/seed.js';
 import { errorHandler, notFound } from './lib/http.js';
 import categoriesRouter from './routes/categories.js';
 import tasksRouter from './routes/tasks.js';
+import todayRouter from './routes/today.js';
+import logsRouter from './routes/logs.js';
+import historyRouter from './routes/history.js';
+import settingsRouter from './routes/settings.js';
 
 const PORT = process.env.PORT || 3000;
 
@@ -20,6 +24,10 @@ app.get('/api/health', (req, res) => {
 
 app.use('/api/categories', categoriesRouter);
 app.use('/api/tasks', tasksRouter);
+app.use('/api/today', todayRouter);
+app.use('/api/logs', logsRouter);
+app.use('/api/history', historyRouter);
+app.use('/api/settings', settingsRouter);
 
 app.use('/api', notFound);
 app.use(errorHandler);
