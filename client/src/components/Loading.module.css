@@ -1,0 +1,32 @@
+.inline,
+.fullPage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 40px 16px;
+  text-align: center;
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+
+.fullPage {
+  min-height: 100vh;
+  justify-content: center;
+}
+
+.sprout {
+  font-size: 2.5rem;
+  animation: sway 1.4s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}

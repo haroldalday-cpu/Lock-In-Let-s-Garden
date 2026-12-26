@@ -1,0 +1,113 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 16px 10px 24px;
+  background: var(--paper);
+  border: var(--outline);
+  border-radius: var(--radius);
+  box-shadow: var(--lift);
+  overflow: hidden;
+  transition: background 0.25s ease;
+}
+
+/* Category color stripe */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 10px;
+  background: var(--category);
+  border-right: 3px solid var(--ink);
+}
+
+.done {
+  background: #f1fbea;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.title {
+  font-size: 1.15rem;
+}
+
+.meta {
+  margin: 2px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.category {
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.check {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: var(--outline);
+  border-radius: 50%;
+  background: var(--mint);
+  font-weight: 900;
+  animation: pop 0.45s ease-out;
+}
+
+.toggle {
+  align-self: flex-start;
+  min-width: 160px;
+}
+
+.amount {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.number {
+  width: 92px;
+  text-align: center;
+  font-weight: 800;
+}
+
+.target {
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.bar {
+  height: 14px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--sand);
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  background: var(--category);
+  border-right: 2px solid var(--ink);
+  transition: width 0.3s ease;
+}
+
+.note textarea {
+  resize: vertical;
+}
+
+.status {
+  min-height: 1.2em;
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  font-weight: 700;
+}

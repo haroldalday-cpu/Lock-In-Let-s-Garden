@@ -60,6 +60,10 @@ router.get('/', async (req, res) => {
   const requiredDone = requiredToday.filter((i) => i.completed).length;
   const todayComplete = requiredToday.length > 0 && requiredDone === requiredToday.length;
 
+  // `beforeToday` lets the page update the streak itself as tasks are ticked off.
+  const beforeToday = await getStreaks(false);
+  const current = beforeToday.current + (todayComplete ? 1 : 0);
+
   res.json({
     date: today,
     weekStart: monday,
@@ -67,7 +71,7 @@ router.get('/', async (req, res) => {
     tasks: items,
     summary: { required: requiredToday.length, requiredDone, complete: todayComplete },
     yesterday: yesterdayRecord ?? null,
-    streak: await getStreaks(todayComplete),
+    streak: { current, best: Math.max(beforeToday.best, current), beforeToday },
   });
 });
 

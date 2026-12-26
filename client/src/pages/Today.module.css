@@ -1,0 +1,112 @@
+.hero {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  background: linear-gradient(135deg, #fff6d9, var(--paper) 60%);
+}
+
+.kicker {
+  margin: 0;
+  font-weight: 800;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.8rem;
+}
+
+.date {
+  font-size: 1.7rem;
+}
+
+.stats {
+  display: flex;
+  gap: 10px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 78px;
+  padding: 6px 10px;
+  border: var(--outline);
+  border-radius: var(--radius-sm);
+  background: var(--peach);
+}
+
+.stat + .stat {
+  background: var(--lilac);
+}
+
+.statValue {
+  font-size: 1.6rem;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.statLabel {
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.progress {
+  grid-column: 1 / -1;
+}
+
+.progressText {
+  margin-bottom: 6px;
+}
+
+.yay {
+  font-weight: 800;
+}
+
+.bar {
+  height: 18px;
+  border: var(--outline);
+  border-radius: 999px;
+  background: var(--sand);
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  background: var(--mint);
+  border-right: 3px solid var(--ink);
+  transition: width 0.35s ease;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.heading {
+  font-size: 1.2rem;
+}
+
+.section .heading + :global(.hint) {
+  margin: -8px 0 0;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.emptyIcon {
+  margin: 0;
+  font-size: 2.6rem;
+}
+
+@media (max-width: 520px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .date {
+    font-size: 1.4rem;
+  }
+}

@@ -186,7 +186,10 @@ router.patch('/:id', async (req, res) => {
   }
 
   const merged = normalizeTask({ ...pickEditable(existing), ...changes });
-  const onlyTitle = Object.keys(changes).every((key) => key === 'title');
+  // Compare after normalizing, so a form that re-sends unchanged fields still counts as a rename.
+  const onlyTitle = EDITABLE.filter((key) => key !== 'title').every(
+    (key) => JSON.stringify(merged[key] ?? null) === JSON.stringify(existing[key] ?? null),
+  );
 
   try {
     if (existing.activeFrom > today || onlyTitle) {
