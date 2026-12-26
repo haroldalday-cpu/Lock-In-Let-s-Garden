@@ -1,18 +1,30 @@
 import 'dotenv/config';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
+import { migrate } from 'drizzle-orm/node-postgres/migrator';
+import { db } from './db/index.js';
+import { ensureSeedData } from './db/seed.js';
+import { errorHandler, notFound } from './lib/http.js';
 import categoriesRouter from './routes/categories.js';
+
+const PORT = process.env.PORT || 3000;
 
 const app = express();
 
 app.use(express.json());
-
-const PORT = process.env.PORT || 3000;
 
 app.get('/api/health', (req, res) => {
   res.json({ status: 'healthy' });
 });
 
 app.use('/api/categories', categoriesRouter);
+
+app.use('/api', notFound);
+app.use(errorHandler);
+
+// Bring the database up to date before accepting requests.
+await migrate(db, { migrationsFolder: fileURLToPath(new URL('./db/migrations', import.meta.url)) });
+await ensureSeedData();
 
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);

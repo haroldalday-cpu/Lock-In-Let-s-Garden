@@ -35,6 +35,7 @@ export const tasks = pgTable('tasks', {
   weekdays: integer('weekdays').array(),
   timesPerWeek: integer('times_per_week'),
   isRequired: boolean('is_required').notNull().default(true),
+  requiresNote: boolean('requires_note').notNull().default(false),
   activeFrom: date('active_from', { mode: 'string' }).notNull(),
   archivedOn: date('archived_on', { mode: 'string' }),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
@@ -55,7 +56,8 @@ export const taskLogs = pgTable(
   (t) => [unique('task_logs_task_date_unique').on(t.taskId, t.date)],
 );
 
-export const dayStatusEnum = pgEnum('day_status', ['complete', 'failed', 'grace']);
+// 'rest' = no required task was due that day; it neither builds nor breaks a streak.
+export const dayStatusEnum = pgEnum('day_status', ['complete', 'failed', 'grace', 'rest']);
 
 export const dayRecords = pgTable('day_records', {
   date: date('date', { mode: 'string' }).primaryKey(),
