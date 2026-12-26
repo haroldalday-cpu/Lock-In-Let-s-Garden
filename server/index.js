@@ -6,6 +6,7 @@ import { db } from './db/index.js';
 import { ensureSeedData } from './db/seed.js';
 import { errorHandler, notFound } from './lib/http.js';
 import categoriesRouter from './routes/categories.js';
+import tasksRouter from './routes/tasks.js';
 
 const PORT = process.env.PORT || 3000;
 
@@ -18,6 +19,7 @@ app.get('/api/health', (req, res) => {
 });
 
 app.use('/api/categories', categoriesRouter);
+app.use('/api/tasks', tasksRouter);
 
 app.use('/api', notFound);
 app.use(errorHandler);

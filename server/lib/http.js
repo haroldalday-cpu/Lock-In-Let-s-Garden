@@ -23,6 +23,8 @@ export function pgCode(err) {
 
 export const PG_UNIQUE_VIOLATION = '23505';
 export const PG_FOREIGN_KEY_VIOLATION = '23503';
+// Deleting a row that an ON DELETE RESTRICT foreign key still points to.
+export const PG_RESTRICT_VIOLATION = '23001';
 
 /** 404 for unknown /api routes, as JSON instead of Express's HTML page. */
 export function notFound(req, res) {
